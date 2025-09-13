@@ -1,0 +1,188 @@
+﻿
+:root {
+    --primary-color: #4a90e2;
+    --secondary-color: #f50057;
+    --text-color: #333;
+    --bg-color: #f5f7fa;
+    --card-bg: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-color);
+}
+
+.complaint-page {
+    display: flex;
+    height: 77vh;
+}
+
+.complaint-image {
+    flex: 1;
+    background-image: url('https://img.freepik.com/free-vector/customer-support-flat-illustration_23-2148892786.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.8) 0%, rgba(245, 0, 87, 0.8) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-text {
+    color: #fff;
+    text-align: center;
+    padding: 40px;
+    max-width: 600px;
+}
+
+    .image-text h1 {
+        font-size: 3.5em;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .image-text p {
+        font-size: 1.2em;
+        line-height: 1.6;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+.complaint-form {
+    flex: 1;
+    padding: 60px;
+    background: var(--card-bg);
+    overflow-y: auto;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+}
+
+.complaint-form-container {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.complaint-form-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+    .complaint-form-header h2 {
+        color: var(--primary-color);
+        font-size: 2.8em;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+    }
+
+.complaint-form-subtitle {
+    font-size: 1.1em;
+    color: #666;
+    font-weight: 300;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.control-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #4a4a4a;
+}
+
+.form-control {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background-color: #f9f9f9;
+}
+
+    .form-control:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.1);
+        outline: none;
+        background-color: #fff;
+    }
+
+.text-danger {
+    color: var(--secondary-color);
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    font-size: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: block;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+}
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-primary::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: all 0.6s;
+    }
+
+    .btn-primary:hover::before {
+        left: 100%;
+    }
+
+.icon {
+    margin-right: 8px;
+}
+
+@media (max-width: 768px) {
+    .complaint-page
+
+{
+    flex-direction: column;
+}
+
+.complaint-image, .complaint-form {
+    flex: none;
+    height: 50vh;
+}
+
+}
+

@@ -1,0 +1,162 @@
+﻿@model List<sociosphere.Models.ChatMessage>
+
+<h2>Chat with @ViewBag.ChatPartnerId</h2>
+
+<div id="chat-messages" class="chat-window">
+    @foreach (var message in Model)
+    {
+        <div class="message @(message.SenderId == Context.Session.GetString("name") ? "sent" : "received")">
+            <span class="message-content">@message.Content</span>
+            <span class="message-time">@message.Timestamp.ToString("HH:mm")</span>
+        </div>
+    }
+</div>
+
+<form asp-action="SendMessage" asp-controller="Chat" method="post" class="chat-form">
+    <input type="hidden" name="receiverId" value="@ViewBag.ChatPartnerId" />
+    <input type="text" name="content" placeholder="Type your message..." required />
+    <button type="submit">Send</button>
+</form>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        var chatPartnerId = '@ViewBag.ChatPartnerId';
+
+        // Function to load new messages
+        function loadNewMessages() {
+            $.ajax({
+                url: '@Url.Action("ChatWith", "Chat")',
+                type: 'GET',
+                data: { userId: chatPartnerId },
+                success: function (data) {
+                    $('#chat-messages').html($(data).find('#chat-messages').html());
+                }
+            });
+        }
+
+        // Poll for new messages every 3 seconds
+        setInterval(loadNewMessages, 2000);
+
+        // Scroll to the bottom of the chat on page load
+        var chatWindow = document.getElementById('chat-messages');
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+    });
+
+    $('.chat-form').submit(function (e) {
+        e.preventDefault(); // Prevent the default form submission
+
+        $.ajax({
+            url: $(this).attr('action'),
+            type: $(this).attr('method'),
+            data: $(this).serialize(),
+            success: function () {
+                loadNewMessages(); // Load new messages after sending a message
+                $('input[name="content"]').val(''); // Clear the input field
+            }
+        });
+    });
+</script>
+
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f4f4f9;
+        margin: 0;
+        padding: 0;
+    }
+
+    .chat-window {
+        max-width: 600px;
+        margin: 20px auto;
+        padding: 20px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .message {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+        .message.sent {
+            justify-content: flex-end;
+        }
+
+        .message.received {
+            justify-content: flex-start;
+        }
+
+    .message-content {
+        max-width: 70%;
+        padding: 10px;
+        border-radius: 10px;
+        background: #e0e0e0;
+        position: relative;
+    }
+
+    .message.sent .message-content {
+        background: #007bff;
+        color: #fff;
+    }
+
+    .message-time {
+        font-size: 0.8em;
+        color: #999;
+        margin-left: 10px;
+    }
+
+    .chat-form {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+    }
+
+        .chat-form input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        .chat-form button {
+            padding: 10px 20px;
+            border: none;
+            background: #007bff;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+            .chat-form button:hover {
+                background: #0056b3;
+            }
+
+    .message-content::before {
+        content: '';
+        position: absolute;
+        top: 10px;
+        width: 0;
+        height: 0;
+    }
+
+    .message.sent .message-content::before {
+        right: -10px;
+        border-left: 10px solid #007bff;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+    }
+
+    .message.received .message-content::before {
+        left: -10px;
+        border-right: 10px solid #e0e0e0;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+    }
+</style>
+
+
